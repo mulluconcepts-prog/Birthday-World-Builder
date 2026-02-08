@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { Cake, PartyPopper, Heart, Image, Music } from "lucide-react";
+import { Cake, PartyPopper, Heart, Image, Music, Clock } from "lucide-react";
 
 export default function Home() {
   const { name, age } = useBirthday();
@@ -33,6 +33,7 @@ export default function Home() {
   const menuItems = [
     { href: "/cake", label: "Blow Candles", icon: Cake, color: "bg-pink-200 text-pink-700" },
     { href: "/balloons", label: "Pop Balloons", icon: PartyPopper, color: "bg-blue-200 text-blue-700" },
+    { href: "/counter", label: "Countdown", icon: Clock, color: "bg-orange-200 text-orange-700" },
     { href: "/wishes", label: "See Wishes", icon: Heart, color: "bg-red-200 text-red-700" },
     { href: "/photos", label: "Photo Gallery", icon: Image, color: "bg-green-200 text-green-700" },
     { href: "/music", label: "Party Music", icon: Music, color: "bg-yellow-200 text-yellow-700" },

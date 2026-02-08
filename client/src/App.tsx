@@ -12,6 +12,7 @@ import BalloonsPage from "@/pages/Balloons";
 import WishesPage from "@/pages/Wishes";
 import PhotosPage from "@/pages/Photos";
 import MusicPage from "@/pages/Music";
+import CounterPage from "@/pages/Counter";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/wishes" component={WishesPage} />
       <Route path="/photos" component={PhotosPage} />
       <Route path="/music" component={MusicPage} />
+      <Route path="/counter" component={CounterPage} />
       <Route component={NotFound} />
     </Switch>
   );
