@@ -1,0 +1,52 @@
+import { Link, useLocation } from "wouter";
+import { Cake, Music, Image, Heart, PartyPopper, Home } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export function Navigation() {
+  const [location] = useLocation();
+
+  const navItems = [
+    { href: "/", icon: Home, label: "Home", color: "text-purple-500" },
+    { href: "/cake", icon: Cake, label: "Cake", color: "text-pink-500" },
+    { href: "/balloons", icon: PartyPopper, label: "Play", color: "text-blue-500" },
+    { href: "/wishes", icon: Heart, label: "Wishes", color: "text-red-500" },
+    { href: "/photos", icon: Image, label: "Photos", color: "text-green-500" },
+    { href: "/music", icon: Music, label: "Music", color: "text-yellow-500" },
+  ];
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 p-4 z-50 pointer-events-none flex justify-center">
+      <div className="glass-card p-2 flex gap-2 pointer-events-auto shadow-2xl scale-90 sm:scale-100 origin-bottom transition-all">
+        {navItems.map((item) => {
+          const isActive = location === item.href;
+          return (
+            <Link key={item.href} href={item.href}>
+              <button
+                className={cn(
+                  "p-3 rounded-2xl transition-all duration-300 flex flex-col items-center justify-center gap-1 w-16 sm:w-20",
+                  isActive
+                    ? "bg-white shadow-md -translate-y-2 scale-110"
+                    : "hover:bg-white/50 hover:-translate-y-1"
+                )}
+              >
+                <item.icon
+                  className={cn(
+                    "w-6 h-6 sm:w-8 sm:h-8 transition-colors",
+                    isActive ? item.color : "text-gray-400"
+                  )}
+                  strokeWidth={2.5}
+                />
+                <span className={cn(
+                  "text-[10px] sm:text-xs font-bold font-heading",
+                  isActive ? "text-gray-700" : "text-gray-400"
+                )}>
+                  {item.label}
+                </span>
+              </button>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
