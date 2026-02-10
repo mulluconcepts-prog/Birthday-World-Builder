@@ -36,7 +36,7 @@ export default function Home() {
     { href: "/counter", label: "Countdown", icon: Clock, color: "bg-orange-200 text-orange-700" },
     { href: "/wishes", label: "See Wishes", icon: Heart, color: "bg-red-200 text-red-700" },
     { href: "/photos", label: "Photo Gallery", icon: Image, color: "bg-green-200 text-green-700" },
-    { href: "/music", label: "Party Music", icon: Music, color: "bg-yellow-200 text-yellow-700" },
+    { href: "/music", label: "Party Video", icon: Music, color: "bg-yellow-200 text-yellow-700" },
   ];
 
   return (
@@ -79,6 +79,8 @@ export default function Home() {
           </Link>
         ))}
       </div>
+
+      {/* Party Location removed - now in Navigation */}
     </div>
   );
 }

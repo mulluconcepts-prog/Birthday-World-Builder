@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 export default function PhotosPage() {
   // Static images from public folder
   const staticImages = [
+    "/images/WhatsApp Image 2026-02-10 at 17.14.01.jpeg",
+    "/images/WhatsApp Image 2026-02-09 at 07.58.34.jpeg",
     "/images/IMG20251102200603.jpg",
     "/images/IMG20251020120649.jpg",
     "/images/IMG20251107202758.jpg",
@@ -21,6 +23,8 @@ export default function PhotosPage() {
     { id: 4, url: staticImages[3] },
     { id: 5, url: staticImages[4] },
     { id: 6, url: staticImages[5] },
+    { id: 7, url: staticImages[6] },
+    { id: 8, url: staticImages[7] },
   ]);
   const [selectedPhotoId, setSelectedPhotoId] = useState<number | null>(null);
   const [urlInput, setUrlInput] = useState("");

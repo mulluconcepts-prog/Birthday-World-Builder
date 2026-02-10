@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Cake, Music, Image, Heart, PartyPopper, Home, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export function Navigation() {
   const [location] = useLocation();
@@ -16,7 +17,20 @@ export function Navigation() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 p-4 z-50 pointer-events-none flex justify-center">
+    <nav className="fixed bottom-0 left-0 right-0 p-4 z-50 pointer-events-none flex flex-col items-center justify-center gap-2">
+      {/* Party Location - Above Navigation */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="px-3 py-2 bg-gradient-to-r from-pink-200 to-purple-200 rounded-lg border border-pink-300 shadow-md pointer-events-auto"
+      >
+        <p className="text-xs font-semibold text-pink-700 flex items-center gap-1">
+          📍 Burger King Eross Mail
+        </p>
+      </motion.div>
+
+      {/* Navigation Tabs */}
       <div className="glass-card p-3 flex gap-2 sm:gap-3 pointer-events-auto shadow-2xl scale-100 transition-all max-w-full overflow-x-auto">
         {navItems.map((item) => {
           const isActive = location === item.href;

@@ -10,7 +10,7 @@ export default function MusicPage() {
   const [audioLoaded, setAudioLoaded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [useFallback, setUseFallback] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
+  const [showVideo, setShowVideo] = useState(true);
   const [videoIndex, setVideoIndex] = useState(0);
   const [showVideoDropdown, setShowVideoDropdown] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -23,7 +23,8 @@ export default function MusicPage() {
   // Available videos
   const videos = [
     { name: "Movie", path: "/video/MOVIE.mp4" },
-    { name: "Birthday Highlight", path: "/video/3eb5c3cf-eb20-4308-8a98-63a26f7514fd-VIDEO_HIGHLIGHT.mp4" }
+    { name: "Birthday Highlight", path: "/video/3eb5c3cf-eb20-4308-8a98-63a26f7514fd-VIDEO_HIGHLIGHT.mp4" },
+    { name: "Birthday Celebration", path: "/video/WhatsApp Video 2026-02-09 at 22.32.46.mp4" }
   ];
   
   const videoSource = videos[videoIndex].path;

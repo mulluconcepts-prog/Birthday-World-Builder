@@ -97,17 +97,7 @@ export default function CakePage() {
         </motion.p>
       </div>
 
-      {/* Party Location - Bottom Right Corner */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="fixed bottom-20 right-4 px-3 py-2 bg-gradient-to-r from-pink-200 to-purple-200 rounded-lg border border-pink-300 shadow-md"
-      >
-        <p className="text-xs font-semibold text-pink-700 flex items-center gap-1">
-          📍 Eros Mall - Burger King
-        </p>
-      </motion.div>
+      {/* Party Location removed - now in Navigation */}
     </div>
   );
 }
