@@ -5,7 +5,7 @@ import { useBirthday } from "@/lib/store";
 
 export default function MusicPage() {
   const { isMusicPlaying, setIsMusicPlaying } = useBirthday();
-  const [volume, setVolume] = useState(80);
+  const [volume, setVolume] = useState(30);
   const [error, setError] = useState("");
   const [audioLoaded, setAudioLoaded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -32,7 +32,7 @@ export default function MusicPage() {
   useEffect(() => {
     if (audioRef.current) {
       console.log("🎵 Audio element mounted");
-      audioRef.current.volume = 0.8;
+      audioRef.current.volume = 0.3;
     }
   }, []);
 
@@ -44,6 +44,17 @@ export default function MusicPage() {
     if (isMusicPlaying) {
       console.log("▶️ Play requested");
       mediaRef.volume = volume / 100;
+      
+      // Auto-stop audio after 1 minute (60 seconds)
+      let audioTimer: NodeJS.Timeout;
+      if (!showVideo) {
+        audioTimer = setTimeout(() => {
+          console.log("⏹️ 1 minute reached, stopping audio");
+          mediaRef.pause();
+          setIsMusicPlaying(false);
+          setIsPlaying(false);
+        }, 60000); // 60 seconds
+      }
       
       const playPromise = mediaRef.play();
       if (playPromise !== undefined) {
@@ -64,8 +75,13 @@ export default function MusicPage() {
             }
             setIsPlaying(false);
             setIsMusicPlaying(false);
+            if (audioTimer) clearTimeout(audioTimer);
           });
       }
+      
+      return () => {
+        if (audioTimer) clearTimeout(audioTimer);
+      };
     } else {
       console.log("⏸️ Pause requested");
       mediaRef.pause();
@@ -243,7 +259,7 @@ export default function MusicPage() {
             <div className="absolute inset-0 border-4 border-yellow-500/20 rounded-full scale-75"></div>
             <div className="absolute inset-0 border-4 border-yellow-500/20 rounded-full scale-50"></div>
             
-            <MusicIcon className="w-20 h-20 text-yellow-800 opacity-50" />
+            <Video className="w-20 h-20 text-yellow-800 opacity-50" />
           </div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full z-10"></div>
         </motion.div>
@@ -315,6 +331,7 @@ export default function MusicPage() {
         onLoadedMetadata={handleLoadedMetadata}
         preload="auto"
         playsInline
+        loop={false}
         style={{ display: 'none' }}
       />
 

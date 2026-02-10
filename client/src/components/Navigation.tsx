@@ -18,15 +18,19 @@ export function Navigation() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 p-4 z-50 pointer-events-none flex flex-col items-center justify-center gap-2">
-      {/* Party Location - Above Navigation */}
+      {/* Party Location - Compact Tab */}
       <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.3 }}
-        className="px-3 py-2 bg-gradient-to-r from-pink-200 to-purple-200 rounded-lg border border-pink-300 shadow-md pointer-events-auto"
+        className="px-2 py-1 bg-gradient-to-r from-pink-300 to-purple-300 rounded-full border border-pink-400 shadow-md pointer-events-auto"
       >
-        <p className="text-xs font-semibold text-pink-700 flex items-center gap-1">
-          📍 Burger King Eross Mail
+        <p className="text-[10px] font-bold text-pink-800 flex items-center gap-1">
+          <span>📍 Burger King • Eros Mall</span>
+          <span>•</span>
+          <span>📅 Fri 13th</span>
+          <span>•</span>
+          <span>🕐 6:30PM</span>
         </p>
       </motion.div>
 
